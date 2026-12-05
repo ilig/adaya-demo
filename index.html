@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסטודיו הדיגיטלי של עדיה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a warm, confident proposal from Ilan to Adaya and Ofer; short, concrete, no jargon.
+   IDEA: an ADAYAZONE lookbook page that pitches a digital design studio, with the two working demos inside it.
+   PICTURE: Adaya's own living-room photo, then two live phones (web app and WhatsApp bot) you can tap through.
+   COLOUR and TYPE: her site: off-white #EFEFEF, cream #EEE9D7, terracotta #A95932, brown #461F0E; Open Sans and her script logo.
+   LAYOUT: hero split, opportunity row, two option cards that open each demo full screen, money models, next steps, footer. */
+:root{color-scheme:light;--bg:#EFEFEF;--cream:#EEE9D7;--paper:#F4F1EA;--terra:#A95932;--terra-d:#8a4524;--ink:#461F0E;--mute:rgba(70,31,14,.66);--line:rgba(70,31,14,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Open Sans",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(36px,6vw,80px) max(5vw,18px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2{font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 12px}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px;margin:0 0 6px;line-height:1.25}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:60ch;margin:0 0 22px}
+.top{display:flex;justify-content:center;padding:14px;border-bottom:1px solid var(--line);font-size:14px;letter-spacing:.08em;direction:ltr}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .pic{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/4.6}
+.hero .pic>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .pic .cap{position:absolute;inset:auto 0 0;padding:70px 22px 20px;background:linear-gradient(transparent,rgba(40,16,6,.8))}
+.hero .pic .cap img{height:84px;width:auto;display:block}
+.hero .pic .cap p{margin:0;color:#fff;font-weight:800;letter-spacing:.12em;font-size:13px;direction:ltr;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:1px solid var(--terra);border-radius:7px;background:var(--terra);color:#fff;font-size:18px;text-decoration:none}
+.btn:hover{background:var(--terra-d)}
+.btn.ghost{background:transparent;color:var(--terra)}
+.btn.ghost:hover{background:var(--paper)}
+.btn:focus-visible,.shot:focus-visible{outline:3px solid #f0b48f;outline-offset:2px}
+.cream{background:var(--cream)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.stat{background:#fff;border-radius:18px;padding:20px}
+.stat .sn{display:block;height:clamp(44px,5vw,58px);width:auto;margin:0 0 12px auto}
+.stat span{color:var(--mute);font-size:15px}
+.demos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:28px}
+.demo{background:#fff;border-radius:18px;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start}
+.shot{display:block;border:6px solid #1e1a18;border-radius:24px;overflow:hidden;box-shadow:0 12px 28px rgba(70,31,14,.22);transition:transform .2s}
+.shot:hover{transform:translateY(-3px)}
+.shot img{display:block;width:100%;height:auto}
+.demo .hd{display:flex;align-items:center;gap:14px}
+.demo .hd .num{height:46px;width:auto}
+.demo h3{margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--cream);color:var(--terra);border-radius:6px;padding:2px 10px;margin-bottom:6px}
+.demo ul{padding-inline-start:20px;margin:14px 0 18px;color:var(--mute);font-size:16px}
+.demo li{margin-bottom:6px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hero .pic{aspect-ratio:4/3.6;order:-1}.demos{grid-template-columns:1fr}.stats{grid-template-columns:1fr}}
+@media(max-width:480px){.demo{grid-template-columns:1fr}.shot{width:170px;margin:0 auto}}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.model{background:#fff;border-radius:18px;padding:22px;border:2px solid transparent}
+.model.on{border-color:var(--terra);background:var(--paper)}
+.model .n{font-size:13px;font-weight:700;color:var(--terra)}
+.model p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.model .price{margin-top:12px;font-weight:700;color:var(--ink);font-size:15px}
+.steps{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps li{background:#fff;border-radius:18px;padding:20px;position:relative;border:2px solid transparent}
+.steps li.now{border-color:var(--terra)}
+.steps .num{height:40px;width:auto;display:block;margin-bottom:8px}
+.steps p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.now-tag{position:absolute;top:14px;left:14px;font-size:12px;font-weight:700;background:var(--terra);color:#fff;border-radius:6px;padding:1px 8px}
+@media(max-width:900px){.models,.steps{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,18px);font-size:13px;color:var(--mute);text-align:center;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="top">ADAYAZONE</div>
+
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>מעבר לרהיטים: הסטודיו הדיגיטלי של עדיה</h1>
+      <p class="lead">כל חודש עשרות עוקבות ועוקבים כותבים לעדיה ומבקשים שתעצב להם את הבית. ההצעה היא לתת לכל אחד מהם הדמיה אישית בסטייל שלה, עם רשימת קניות מהקולקציה, בלי שעדיה תצטרך לשבת על כל פנייה.</p>
+    </div>
+    <div class="pic"><img src="img/adaya.jpg" alt="עדיה בסלון עם שולחן NEST ומנורת הקשת"><div class="cap"><img src="img/sig_adaya_white.png" alt="Adaya"><p>HOUSE TO HOME*</p></div></div>
+  </div>
+</section>
+
+<section class="band cream">
+  <div class="wrap">
+    <h2>הביקוש כבר קיים. חסר רק מי שיענה לו</h2>
+    <p class="lead">לעדיה יש קהל שסומך על הטעם שלה וקולקציה שאפשר לקנות. הכלי מחבר בין השניים: הפנייה הופכת להדמיה, וההדמיה הופכת להזמנה / לשירות פרימיום.</p>
+    <div class="stats">
+      <div class="stat"><img class="sn" src="img/n_50.png" alt="כ-50"><span>פניות עיצוב בחודש שעדיה לא מספיקה לקחת</span></div>
+      <div class="stat"><img class="sn" src="img/n_16.png" alt="16+"><span>פריטים בקולקציה של עדיה שאפשר להכניס להדמיה ולמכור</span></div>
+      <div class="stat"><img class="sn" src="img/n_247.png" alt="24/7"><span>השירות עונה בסטייל של עדיה, גם כשהיא לא זמינה</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="demos">
+  <div class="wrap">
+    <h2>שתי דרכים לעשות את זה</h2>
+    <p class="lead">אותה חוויה ואותה תוצאה, בשני ערוצים. כל אחת נפתחת במסך מלא, כמו שהלקוח יראה אותה בטלפון.</p>
+    <div class="demos">
+      <article class="demo">
+        <a class="shot" href="app.html"><img src="img/prev_app.jpg" alt="מסך הפתיחה של האפליקציה"></a>
+        <div class="txt">
+          <div class="hd"><img class="num" src="img/w_1.png" alt="1"><div><span class="tag">אפשרות 1</span><h3>אפליקציית רשת ממותגת</h3></div></div>
+          <ul>
+            <li>נפתחת מקישור בביו או בסטורי, בלי הורדה</li>
+            <li>בוחרים חלל, מעלים תמונה ועונים על שלוש שאלות</li>
+            <li>מקבלים הדמיה לפני/אחרי ו-Shop the Look מהקולקציה</li>
+            <li>מסיימים בהזמנה ישירות מ-ADAYAZONE</li>
+          </ul>
+          <a class="btn" href="app.html">לפתוח את האפליקציה</a>
+        </div>
+      </article>
+      <article class="demo">
+        <a class="shot" href="bot.html"><img src="img/prev_bot.jpg" alt="שיחה עם הבוט של עדיה"></a>
+        <div class="txt">
+          <div class="hd"><img class="num" src="img/w_2.png" alt="2"><div><span class="tag">אפשרות 2</span><h3>הבוט של עדיה בוואטסאפ</h3></div></div>
+          <ul>
+            <li>העוקבים כבר כותבים לעדיה. הבוט פשוט עונה להם</li>
+            <li>אותן שאלות ואותה הדמיה, בתוך השיחה</li>
+            <li>מציע פריטים משלימים ושולח לינק לתשלום</li>
+            <li>יכול לרוץ על המספר של עדיה או על מספר נפרד לסטודיו</li>
+          </ul>
+          <a class="btn" href="bot.html">לפתוח את הבוט</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band cream">
+  <div class="wrap">
+    <h2>איך מרוויחים מזה?</h2>
+    <p class="lead">שלוש דרכים לתמחר את השירות. אפשר להתחיל מאחת ולהוסיף אחרות בהמשך.</p>
+    <div class="models">
+      <div class="model on"><span class="n">מודל 1 · מה שבדמו</span><h3>הדמיות חינם, רווח מהרהיטים</h3><p>כל ההדמיות בחינם. ההכנסה מגיעה מקנייה בקולקציה של עדיה ומעמלה על מותגים שותפים.</p></div>
+      <div class="model"><span class="n">מודל 2</span><h3>הדמיות בתשלום</h3><p>גובים על כל ההדמיות, או נותנים את הראשונה בחינם ומחייבים על נוספות. מרוויחים גם מהשירות וגם מהרהיטים.</p><div class="price">למשל: 149 ₪ ל-3 הדמיות, מתקזז מהקנייה</div></div>
+      <div class="model"><span class="n">מודל 3</span><h3>שירות אישי פרימיום</h3><p>עדיה עוברת אישית על העיצוב, או מלווה לקוחות במקומות מוגבלים. רק אם עדיה רוצה לתת שירות כזה.</p><div class="price">למשל: מעבר אישי מ-1,200 ₪, ליווי מלא מ-4,500 ₪</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>איך מתקדמים</h2>
+    <ol class="steps">
+      <li class="now"><span class="now-tag">אנחנו כאן</span><img class="num" src="img/w_1.png" alt="1"><h3>דמו</h3><p>מה שרואים בדף הזה: החוויה המלאה, לבחירת הכיוון.</p></li>
+      <li><img class="num" src="img/w_2.png" alt="2"><h3>פיילוט</h3><p>20 עד 30 לקוחות אמיתיים מהפניות של עדיה, ועדיה מאשרת כל הדמיה לפני שהיא יוצאת.</p></li>
+      <li><img class="num" src="img/w_3.png" alt="3"><h3>אוטומציה</h3><p>הכללים של עדיה הופכים למנוע שמייצר הדמיות לבד, מחובר לקטלוג ולתשלום.</p></li>
+      <li><img class="num" src="img/w_4.png" alt="4"><h3>הרחבה</h3><p>אותו כלי לליינים נוספים שעופר מייצר, תחת המותג של כל משפיען.</p></li>
+    </ol>
+  </div>
+</section>
+
+<footer>*דמו קונספט להצגה. מחירי הפריטים החדשים בקולקציה הם לדוגמה, ותמונות החדרים לדוגמה מ-Unsplash.</footer>
+
+</body>
+</html>

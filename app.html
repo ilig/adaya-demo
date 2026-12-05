@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaya Design Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Adaya talking to her followers, first person, plural address; warm and short.
+   IDEA: her store turned into a pocket design studio, with the feel of a designer's sketchbook.
+   PICTURE: her own rooms and products; hand-drawn ink icons and a sketch that draws itself while she "designs".
+   COLOUR and TYPE: her site's palette (#EFEFEF, cream #EEE9D7, terracotta #A95932, brown #461F0E); Open Sans as on her site, her script logo, Amatic SC for handwriting.
+   LAYOUT: one phone column, sticky top bar with progress, big bottom CTA; on desktop the phone sits centred on terracotta. */
+:root{color-scheme:light;--bg:#EFEFEF;--cream:#EEE9D7;--paper:#F4F1EA;--terra:#A95932;--terra-d:#8a4524;--ink:#461F0E;--mute:rgba(70,31,14,.62);--line:rgba(70,31,14,.14);--olive:#5d5c38}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--terra);color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0b48f;outline-offset:2px}
+.app{max-width:430px;margin:0 auto;min-height:100%;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 60px rgba(0,0,0,.25)}
+@media(min-width:600px){body{padding:28px 0;box-sizing:border-box;height:100%;overflow:hidden}.app{height:100%;min-height:0;border-radius:28px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}.app::-webkit-scrollbar{display:none}}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.top .brand{font-size:14px;letter-spacing:.08em;flex:1;text-align:center;direction:ltr}
+.icon{width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.icon:disabled{visibility:hidden}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;background:var(--terra);transition:width .4s}
+main{flex:1;padding:20px 18px 120px}
+.scr{display:none;animation:in .35s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0 0 8px;font-weight:800}
+h1{font-size:34px}h2{font-size:28px}
+h3{font-size:18px;margin:24px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.hand{font-family:"Amatic SC",cursive;font-weight:700}
+.sig{display:block;height:64px;width:auto}
+.hero{position:relative;margin:-20px -18px 18px;aspect-ratio:4/4.4;overflow:hidden}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero .cap{position:absolute;inset:auto 0 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgba(40,16,6,.82));color:#fff}
+.hero .cap .sig{height:76px}
+.hero .cap p{margin:0;font-weight:800;letter-spacing:.12em;direction:ltr;text-align:right;font-size:13px}
+.steps{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.steps li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;border:2px solid transparent;padding:10px 14px}
+.steps b{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.steps b img{height:38px;width:auto}
+.cta{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(430px,100%);padding:14px 18px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:6}
+@media(min-width:600px){.cta{bottom:28px;border-radius:0 0 28px 28px}}
+.btn{width:100%;min-height:54px;border:1px solid var(--terra);border-radius:7px;background:var(--terra);color:#fff;font-weight:400;font-size:18px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:hover{background:var(--terra-d)}.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--terra);border:1px solid var(--terra)}
+.ink{fill:none;stroke:var(--terra);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.word{display:block;height:34px;width:auto;max-width:100%;object-fit:contain;margin:0 auto}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card,.space{border:2px solid transparent;background:#fff;border-radius:18px;padding:14px 10px 12px;text-align:center}
+.space svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.space .word{height:38px;margin-bottom:2px}
+.space span{font-size:13px;color:var(--mute);font-weight:600}
+.space[aria-pressed=true],.card.sel{border-color:var(--terra);background:var(--paper)}
+.rooms{display:grid;gap:12px;margin-bottom:12px}
+.room{position:relative;border:2px solid transparent;border-radius:18px;overflow:hidden;padding:0;background:#ddd;aspect-ratio:16/9;width:100%}
+.room img{width:100%;height:100%;object-fit:cover;display:block}
+.room span{position:absolute;bottom:8px;right:8px;background:rgba(255,255,255,.92);border-radius:7px;padding:3px 12px;font-weight:700;font-size:14px}
+.room[aria-pressed=true]{border-color:var(--terra)}
+.room[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;left:8px;width:32px;height:32px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:800}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;border:2px dashed rgba(169,89,50,.35);border-radius:18px;background:#fff;padding:10px 16px;cursor:pointer;min-height:64px}
+.drop svg{width:46px;height:46px;flex:none}
+.drop>span{display:grid;justify-items:start}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:800;font-size:18px;margin-bottom:10px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.qn{font-size:13px;font-weight:700;color:var(--terra);margin:0 0 6px}
+.qopts{display:grid;gap:10px}
+.qopts[data-q=budget]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qopt{min-height:64px;border:2px solid transparent;background:#fff;border-radius:18px;padding:14px 12px;text-align:center;font-size:16px;font-weight:400;letter-spacing:.01em;transition:border-color .2s,background .2s}
+.qopt[aria-pressed=true]{border-color:var(--terra);background:var(--paper);color:var(--terra)}
+.chip{min-height:44px;padding:8px 16px;border-radius:7px;border:1px solid var(--line);background:#fff;font-weight:400}
+.chip[aria-pressed=true]{background:var(--paper);border-color:var(--terra);color:var(--terra)}
+textarea,.field input{border-radius:7px!important;width:100%;font:16px "Open Sans",sans-serif;border:1.5px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+textarea{margin-top:10px;resize:vertical}
+.load{text-align:center;padding-top:10px}
+.sketch{width:100%;max-width:330px;height:auto;margin:0 auto;display:block}
+.sketch path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s ease-in-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.write{display:block;margin:8px auto 6px;height:70px;width:auto;clip-path:inset(0 100% 0 0);animation:write 2.4s .6s ease-in-out forwards}
+@keyframes write{to{clip-path:inset(0 0 0 0)}}
+.load .hand{font-size:34px;color:var(--terra);margin:0}
+.load ol{list-style:none;padding:0;margin:14px auto 0;max-width:280px;text-align:right;display:grid;gap:6px}
+.load li{color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity 1.2s ease,transform 1.2s ease}.load li.done{opacity:1;transform:none}.load li.done::before{content:"✓ ";color:var(--terra)}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}.sketch path{animation:none!important;stroke-dashoffset:0!important}.write{animation:none;clip-path:none}}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ba{position:relative;aspect-ratio:4/3.3;border-radius:20px;overflow:hidden;background:#ddd;touch-action:pan-y}
+.ba>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .bef{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.ba .bar::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:800}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.tag{position:absolute;top:10px;background:rgba(255,255,255,.9);border-radius:7px;padding:2px 10px;font-size:13px;font-weight:700;pointer-events:none;z-index:5}
+.tag.l{left:10px}.tag.r{right:10px}
+.hots{position:absolute;inset:0;pointer-events:none;z-index:4}
+.hot{position:absolute;pointer-events:auto;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid #fff;padding:0;overflow:visible;background:var(--paper);box-shadow:0 4px 14px rgba(0,0,0,.35);transition:opacity .2s,transform .2s}
+.hot{background:#fff}.hot img{width:100%;height:100%;object-fit:contain;padding:8px 6px}
+.hot:hover{transform:scale(1.08)}
+.hot.new{border-color:var(--terra);animation:pop .5s ease}
+.hot.new::after{content:"+";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--terra);color:#fff;font-size:13px;line-height:18px;font-weight:800}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}}
+.hot.off{opacity:0;pointer-events:none}
+.addnote{font-size:13px;color:var(--terra);font-weight:700;margin:8px 0 0}
+.note{background:var(--cream);border-radius:18px;padding:16px;margin:16px 0}
+.note .sig{height:44px}
+.items{display:grid;gap:10px;margin:8px 0 16px}
+.item{display:grid;grid-template-columns:80px minmax(0,1fr) 76px;gap:12px;align-items:center;background:#fff;border-radius:18px;padding:10px;border:2px solid transparent}
+.item.flash{border-color:var(--terra)}
+.item img{width:80px;height:80px;object-fit:cover;border-radius:12px;background:var(--paper)}
+.item h4{margin:0;font-size:15px;line-height:1.25}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;margin:0 0 4px 4px}
+.b-a{background:var(--terra);color:#fff}.b-p{background:var(--cream);color:var(--olive)}
+.pc{text-align:center;display:grid;justify-items:center;gap:4px}
+.price{font-weight:800;white-space:nowrap}
+.ex{font-size:11px;color:var(--mute)}
+.tog{width:44px;height:44px;border-radius:7px;border:1px solid var(--line);background:#fff;font-weight:400;font-size:18px}
+.tog[aria-pressed=true]{background:var(--terra);color:#fff;border-color:var(--terra)}
+.item.out{opacity:.55;filter:grayscale(.7);background:#f7f7f7}
+.items .sep{font-size:13px;color:var(--mute);font-weight:700;margin:6px 0 -2px}
+.sum{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;font-size:18px}
+.sum b{font-size:24px}
+.fit{font-size:14px;color:var(--olive);font-weight:700;margin:4px 0 0}
+.fit.over{color:var(--terra-d)}
+.fine{font-size:13px;color:var(--mute)}
+.car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px 14px;padding:0 18px 8px}
+.ci{flex:0 0 156px;scroll-snap-align:start;background:#fff;border-radius:18px;border:2px solid transparent;padding:8px;display:flex;flex-direction:column;gap:4px}
+.ci img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--paper)}
+.ci b{font-size:14px;line-height:1.25;flex:1}
+.ci .chip{min-height:40px;padding:6px 10px;font-size:14px}
+.sw{display:flex;gap:6px;align-items:center;min-height:28px}
+.sw button{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.box{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.line{display:flex;justify-content:space-between;gap:10px;padding:5px 0}
+.line>span:last-child{white-space:nowrap;font-weight:700}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 4px}
+.thumbs img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--paper)}
+.opt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:start;width:100%;text-align:right;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;margin-bottom:10px}
+.opt[aria-checked=true]{border-color:var(--terra);background:var(--paper)}
+.opt .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center}
+.opt[aria-checked=true] .dot{border-color:var(--terra)}
+.opt[aria-checked=true] .dot::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--terra)}
+.opt b{display:block}.opt small{display:block;color:var(--mute);font-size:13px;line-height:1.4;margin-top:2px}
+.opt .p{font-weight:800;white-space:nowrap}
+.field{display:grid;gap:4px;margin-bottom:10px;font-weight:600;font-size:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:18px;padding-top:8px;border-top:1px solid var(--line);margin-top:6px}
+.total b{font-size:26px}
+.done{text-align:center;padding-top:16px}
+.done .sig{height:84px;margin:0 auto 8px}
+.bts{background:var(--ink);color:#fff;border-radius:20px;padding:18px;text-align:right;margin-top:26px}
+.bts h3{margin:0 0 4px}
+.bts .m{border-top:1px solid rgba(255,255,255,.18);padding:10px 0}
+.bts .m b{color:#f0b48f;display:block}
+.bts .m.on{background:rgba(255,255,255,.08);border:1.5px solid #f0b48f;border-radius:14px;padding:12px;margin:8px 0}
+.bts .seen{display:inline-block;font-size:12px;font-weight:700;background:#f0b48f;color:var(--ink);border-radius:6px;padding:1px 8px;margin-bottom:4px}
+.bts p{margin:2px 0;font-size:14px;color:rgba(255,255,255,.82)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
+<div class="app">
+  <header class="top">
+    <button class="icon" id="back" aria-label="חזרה" disabled><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="brand">ADAYAZONE</div>
+    <button class="icon" id="restart" aria-label="התחלה מחדש"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </header>
+  <div class="prog"><i id="pbar" style="width:0"></i></div>
+
+  <main>
+    <section class="scr on" data-s="welcome">
+      <div class="hero"><img src="img/adaya.jpg" alt="עדיה בסלון עם שולחן NEST ומנורת הקשת"><div class="cap"><img class="sig" src="img/sig_adaya_white.png" alt="Adaya"><p>HOUSE TO HOME*</p></div></div>
+      <h1>הבית שלכם, בסטייל שלי</h1>
+      <p class="sub">אני כל כך אוהבת לדבר איתכם ולעבוד יחד על הבית שלכם. כל יום אתם שולחים לי תמונות ושואלים "עדיה, מה היית עושה פה?", ואני רוצה לענות לכל אחד ואחת. אבל יש רק 24 שעות ביממה, אז חשבתי איך להביא את העיצוב שלי לכל בית, ובניתי את זה בשבילכם.</p>
+      <ol class="steps" id="steps"></ol>
+    </section>
+
+    <section class="scr" data-s="space">
+      <h2>איזה חלל נעצב יחד?</h2>
+      <p class="sub">מתחילים מחדר אחד, ואפשר להוסיף עוד אחר כך.</p>
+      <div class="grid2" id="spaces"></div>
+    </section>
+
+    <section class="scr" data-s="photo">
+      <h2>צלמו לי את החדר</h2>
+      <p class="sub">תמונה רחבה מהפינה של החדר, באור יום, עובדת הכי טוב. לדמו בחרו אחד מהחדרים לדוגמה:</p>
+      <div class="rooms" id="rooms"></div>
+      <label class="drop" for="file">
+        <input type="file" id="file" accept="image/*">
+        <svg viewBox="0 0 48 48"><g class="ink"><path d="M7 16c0-2 1-3 3-3h6l3-5h10l3 5h6c2 0 3 1 3 3v19c0 2-1 3-3 3H10c-2 0-3-1-3-3z"/><circle cx="24" cy="25" r="8"/><circle cx="24" cy="25" r="3.5"/><path d="M36 18h2"/></g></svg>
+        <span><img class="word" src="img/w_photo.png" alt="" style="height:30px;margin:0"><strong id="ownTxt" style="font-size:14px">או צלמו תמונה משלכם</strong></span>
+      </label>
+    </section>
+
+    <section class="scr" data-s="q1">
+      <p class="qn">שאלה 1 מתוך 3</p>
+      <h2>מה התקציב לשדרוג החלל?</h2>
+      <p class="sub">ככה אבחר פריטים שמתאימים לכם.</p>
+      <div class="qopts" data-q="budget"></div>
+    </section>
+    <section class="scr" data-s="q2">
+      <p class="qn">שאלה 2 מתוך 3</p>
+      <h2>איזו אווירה הכי מדברת אליכם?</h2>
+      <p class="sub">אין תשובה לא נכונה.</p>
+      <div class="qopts" data-q="vibe"></div>
+    </section>
+    <section class="scr" data-s="q3">
+      <p class="qn">שאלה 3 מתוך 3</p>
+      <h2>מי גר בבית?</h2>
+      <p class="sub">כדי שהעיצוב יתאים גם לחיים עצמם.</p>
+      <div class="qopts" data-q="home"></div>
+    </section>
+
+    <section class="scr load" data-s="loading">
+      <svg class="sketch" id="sketch" viewBox="0 0 320 200" aria-hidden="true"><g class="ink" style="stroke-width:2.2"></g></svg>
+      <img class="write" src="img/sig_adaya_terra.png" alt="Adaya">
+      <p class="hand">מעצבת לכם את החדר…</p>
+      <ol id="lsteps"><li>מסתכלת על החלל והאור</li><li>מתאימה לכללי העיצוב שלי</li><li>בוחרת פריטים בתקציב שלכם</li><li>מרכיבה את ההדמיה</li></ol>
+    </section>
+
+    <section class="scr" data-s="result">
+      <h2>ככה אני רואה את החדר שלכם</h2>
+      <p class="sub">גררו את הפס כדי לראות לפני ואחרי. לחצו על פריט בתמונה כדי לראות אותו.</p>
+      <div class="tabs" id="concepts"></div>
+      <div class="ba" id="ba">
+        <img id="aftImg" alt="ההדמיה אחרי העיצוב">
+        <img class="bef" id="befImg" alt="החדר לפני">
+        <span class="tag r">לפני</span><span class="tag l">אחרי</span>
+        <div class="bar"></div>
+        <input type="range" dir="ltr" id="slider" min="0" max="100" value="0" aria-label="השוואת לפני ואחרי">
+        <div class="hots" id="hots"></div>
+      </div>
+      <p class="addnote" id="addnote" hidden></p>
+      <div class="note"><img class="sig" src="img/sig_adaya_terra.png" alt="Adaya"><p id="adNote" style="margin:0"></p></div>
+    </section>
+
+    <section class="scr" data-s="shop">
+      <h2><img class="sig" style="height:58px;margin-bottom:6px" src="img/sig_shop_terra.png" alt="Shop the Look"></h2>
+      <p class="sub">כל מה שבהדמיה, במקום אחד. אפשר להוריד פריטים שכבר יש לכם, או להוסיף עוד מהקולקציה שלי.</p>
+      <div class="items" id="items"></div>
+      <div class="sum"><span>סה״כ ריהוט</span><b id="total"></b></div>
+      <p class="fit" id="fit"></p>
+      <h3>עוד מהקולקציה שלי</h3>
+      <p class="fine" style="margin:0 0 10px">גללו הצידה. מה שתוסיפו יופיע גם בהדמיה.</p>
+      <div class="car" id="cat"></div>
+    </section>
+
+    <section class="scr" data-s="checkout">
+      <h2>סיכום והזמנה</h2>
+      <p class="sub">עוד רגע הבית שלכם מתחיל להשתנות.</p>
+      <div class="box"><div class="line"><span>הלוק שבחרתם · <span id="coCount"></span></span><span id="coItems"></span></div><div class="thumbs" id="coThumbs"></div></div>
+      <h3>פרטים למשלוח</h3>
+      <label class="field">שם מלא<input autocomplete="name" placeholder="איך קוראים לכם?"></label>
+      <label class="field">טלפון<input type="tel" autocomplete="tel" placeholder="050-0000000"></label>
+      <label class="field">עיר<input autocomplete="address-level2" placeholder="תל אביב"></label>
+      <div class="box">
+        <div class="line"><span>ריהוט</span><span id="tItems"></span></div>
+        <div class="line"><span>משלוח</span><span>יחושב בשלב הבא</span></div>
+        <div class="total"><span>לתשלום עכשיו</span><b id="tAll"></b></div>
+      </div>
+    </section>
+
+    <section class="scr done" data-s="done">
+      <img class="word" src="img/w_thanks.png" alt="Thank you" style="height:64px;margin-bottom:10px">
+      <h2>תודה! ההזמנה התקבלה*</h2>
+      <p class="sub" id="doneTxt"></p>
+      <p class="fine" style="margin-top:12px">*זה דמו. לא בוצע תשלום ולא נשלחה הזמנה.</p>
+      <button class="btn ghost" id="toBiz" style="margin-top:22px">אז מה ראינו פה?</button>
+    </section>
+    <section class="scr" data-s="biz">
+      <div class="bts" style="margin-top:0">
+        <h3>מאחורי הקלעים: איך מרוויחים מזה?</h3>
+        <p>שלוש דרכים לתמחר את השירות. אפשר לשלב ביניהן.</p>
+        <div class="m on"><span class="seen">זה מה שראינו עכשיו</span><b>1. הדמיות חינם, רווח מהרהיטים</b><p>כל ההדמיות בחינם. ההכנסה מגיעה מקנייה בקולקציה של עדיה ומעמלה על מותגים שותפים.</p></div>
+        <div class="m"><b>2. הדמיות בתשלום</b><p>אפשר לגבות על כל ההדמיות, או לתת את הראשונה בחינם ולגבות על נוספות (למשל 149 ₪ שמתקזזים מהקנייה). מרוויחים גם מהשירות וגם מהרהיטים.</p></div>
+        <div class="m"><b>3. שירות אישי פרימיום</b><p>עדיה עוברת אישית על העיצוב (מ-1,200 ₪), או ליווי אישי מלא (מ-4,500 ₪), במקומות מוגבלים. רק אם עדיה רוצה לתת שירות כזה.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="cta"><button class="btn" id="next">בואו נתחיל</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const order=['welcome','space','photo','q1','q2','q3','loading','result','shop','checkout','done','biz'];
+const cta={welcome:'בואו נתחיל',space:'המשך',photo:'המשך',q1:'המשך',q2:'המשך',q3:'עדיה, תעצבי לנו',loading:'רגע…',result:'לרשימת הקניות',shop:'לסיכום והזמנה',checkout:'לתשלום מאובטח*',done:'מההתחלה',biz:'מההתחלה'};
+const st={i:0,space:null,photo:null,empty:false,q:{budget:null,vibe:null,home:null},concept:0,on:{},add:[],var:{},svc:0};
+const fmt=n=>n.toLocaleString('he-IL')+' ₪';
+
+const circ='<svg viewBox="0 0 44 44"><path class="ink" style="stroke-width:1.4" d="M22 4c10 0 18 7 18 17 0 11-8 19-18 19S4 33 4 22C4 12 11 5 21 5c3 0 6 1 8 2"/></svg>';
+$('#steps').innerHTML=[['1','בוחרים חלל ומעלים תמונה שלו'],['2','עונים על שאלון קצר: תקציב ומה נשאר בחדר'],['3','מקבלים ממני הדמיה לפני/אחרי ורשימת קניות']].map(([n,t])=>`<li><b><img src="img/w_${n}.png" alt="${n}"></b><span>${t}</span></li>`).join('');
+
+const ico={
+ living:'<path d="M14 52V40c0-3 2-5 5-5h54c3 0 5 2 5 5v12"/><path d="M8 50c0-3 2-5 5-5s5 2 5 5v14h56V50c0-3 2-5 5-5s5 2 5 5v18H8z"/><path d="M14 68v6M78 68v6"/><path d="M30 45c0-4 3-6 7-5M56 45c0-4 3-6 7-5"/>',
+ bed:'<path d="M10 70V30M10 52h72v18M82 70V58"/><path d="M10 40h18c3 0 5 2 5 5v7"/><path d="M33 52V46c0-3 2-5 5-5h36c5 0 8 4 8 9v2"/><path d="M14 46c2-3 6-4 10-2"/>',
+ dining:'<path d="M18 40h56"/><path d="M24 40l-4 32M68 40l4 32M46 40v6"/><path d="M40 30c0-4 3-8 6-8s6 4 6 8"/><path d="M46 22v-6M40 30h12"/><path d="M6 46v26M6 58h12v14M86 46v26M86 58H74v14"/>',
+ balcony:'<path d="M8 50h76M8 74h76"/><path d="M14 50v24M26 50v24M38 50v24M50 50v24M62 50v24M74 50v24"/><path d="M60 50c-2-8 0-16 6-20M66 30c4 2 6 6 5 10M66 30c-5 0-9 3-10 8M66 30c2-5 7-7 11-6"/><path d="M58 50h16l-2-6H60z"/><path d="M14 44c0-14 6-22 18-24"/>'
+};
+const spaces=[['living','סלון'],['bed','חדר שינה'],['dining','פינת אוכל'],['balcony','מרפסת']];const wimg={living:'w_living',bed:'w_bed',dining:'w_dining',balcony:'w_balcony'};
+$('#spaces').innerHTML=spaces.map(([k,n])=>`<button class="space" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 92 92"><g class="ink">${ico[k]}</g></svg><img class="word" src="img/${wimg[k]}.png" alt=""><span>${n}</span></button>`).join('');
+
+const rooms=[['img/room_new.jpg','חדר ריק',1],['img/room_retro.jpg','עיצוב ישן שמחכה לרענון',0],['img/room_old.jpg','פינה שמחפשת אופי',0]];
+$('#rooms').innerHTML=rooms.map(([u,n,e])=>`<button class="room" data-u="${u}" data-empty="${e}" aria-pressed="false"><img src="${u}" alt=""><span>${n}</span></button>`).join('');
+
+const Q={budget:['עד 2,000 ₪','2,000–5,000 ₪','5,000–10,000 ₪','מעל 10,000 ₪'],vibe:['חם ורטרו','ירוק ונעים','אוורירי ובהיר'],home:['זוג','משפחה עם ילדים','רווק/ה']};
+const bmax=[2000,5000,10000,1e9];
+$$('[data-q]').forEach(el=>{el.innerHTML=Q[el.dataset.q].map((t,i)=>`<button class="qopt" data-i="${i}" aria-pressed="false">${t}</button>`).join('')});
+
+// catalog: b a = Adaya's line, p = partner placeholder; ex = sample price; v = colour variants [name, swatch, image, url]
+const P={
+ nest:{n:'שולחן סלון NEST',b:'a',pr:540,v:[['זכוכית שקופה','#dfe6e8','img/cut_clear.jpg','https://adayazone.com/products/test'],['זכוכית חומה','#9a6a3d','img/cut_brown.jpg','https://adayazone.com/products/%D7%96%D7%9B%D7%95%D7%9B%D7%99%D7%AA-%D7%97%D7%95%D7%9E%D7%94-1']]},
+ lamp:{n:'מנורת הקשת שלי',b:'a',pr:690,img:'img/lamp.jpg',url:'https://adayazone.com/pages/designed-lamp'},
+ chair:{n:'כורסת עור ורגלי כרום',b:'a',ex:1,pr:2290,v:[['קוניאק','#a0603a','img/cut_chair.jpg'],['חום כהה','#4a2b1e','img/cut_chair_dark.jpg']]},
+ cube:{n:'שולחן צד קובייה, שמנת מבריק',b:'a',ex:1,pr:490,img:'img/cut_cube.jpg'},
+ wave:{n:'מדף גל מאלומיניום',b:'a',ex:1,pr:790,img:'img/cut_wave.jpg'},
+ mirror:{n:'מראה עומדת, מסגרת אלומיניום',b:'a',ex:1,pr:890,img:'img/cut_mirror.jpg'},
+ pebble:{n:'שולחן צד "חלוק"',b:'a',ex:1,pr:590,img:'img/cut_pebble.jpg'},
+ walnut:{n:'ארונית אגוז עם חריץ מעוגל',b:'a',ex:1,pr:2890,img:'img/cut_walnut.jpg'},
+ alublock:{n:'שולחן סלון בלוק אלומיניום',b:'a',ex:1,pr:1490,img:'img/cut_alublock.jpg'},
+ bobbin:{n:'שידה, רגלי חרוזים מעץ',b:'a',ex:1,pr:690,img:'img/cut_bobbin.jpg'},
+ shelf:{n:'כוורת מודולרית בז׳',b:'a',ex:1,pr:1690,img:'img/cut_usm_shelf.jpg'},
+ desk:{n:'שולחן עבודה מפל, אלומיניום',b:'a',ex:1,pr:1790,img:'img/cut_desk.jpg'},
+ twotier:{n:'שולחן צד שתי קומות, זכוכית',b:'a',ex:1,pr:640,img:'img/cat_twotier.jpg'},
+ alushelf:{n:'מדף מודולרי מאלומיניום',b:'a',ex:1,pr:650,img:'img/cut_alushelf.jpg'},
+ sideboard:{n:'מזנון מודולרי בז׳',b:'a',ex:1,pr:2490,img:'img/cat_sideboard.jpg'},
+ bistro:{n:'פינת ביסטרו: שולחן ו-2 כיסאות',b:'a',ex:1,pr:1890,img:'img/cat_bistro.jpg'},
+ cush:{n:'זוג כריות קטיפה בגוון זית',b:'p',ex:1,pr:260,img:'img/cushion.jpg'},
+ rug:{n:'שטיח וינטג׳ בגווני חלודה',b:'p',ex:1,pr:1290,img:'img/rug.jpg'},
+ wood:{n:'שולחן קפה אורגני מעץ',b:'p',ex:1,pr:1150,img:'img/woodtable.jpg'},
+ sofa:{n:'ספה מודולרית קטיפה ירוקה',b:'p',ex:1,pr:6900,img:'img/sofa.jpg'}
+};
+const CAT=['chair','cube','wave','mirror','pebble','walnut','nest','bobbin','alublock','shelf','lamp','twotier','desk','alushelf','sideboard','bistro'];
+const vi=k=>st.var[k]||0;
+const img=k=>P[k].v?P[k].v[vi(k)][2]:P[k].img;
+const url=k=>P[k].v?P[k].v[vi(k)][3]:P[k].url;
+const name=k=>P[k].v?`${P[k].n}, ${P[k].v[vi(k)][0]}`:P[k].n;
+
+const C=[
+ {n:'חם ורטרו',img:'img/after.jpg',items:['nest','cush','rug'],hots:[['nest',37,68],['cush',66,26],['rug',86,86]],
+  rec:['lamp','chair'],spots:[[10,32],[55,12],[18,86],[30,20],[60,55],[45,40]],
+  note:'שולחן ה-NEST השקוף שומר על החדר אוורירי ונותן לשטיח לנשום. הוספתי כריות בגוון זית כדי לחבר את הכול. הייתי מוסיפה גם את מנורת הקשת שלי בפינה, היא תשנה לכם את האור בערב.'},
+ {n:'ירוק ונעים',img:'img/green.jpg',items:['lamp','wood','sofa'],hots:[['lamp',65,17],['wood',47,76],['sofa',82,50]],
+  rec:['cube','mirror'],spots:[[14,40],[22,84],[40,34],[60,60],[12,14],[30,55]],
+  note:'כאן הלכתי על ירוק עמוק ועץ חם. מנורת הקשת יוצרת פינת ישיבה נעימה. אם בא לכם משהו מבריק יותר, שולחן ה-NEST בזכוכית חומה מחליף את שולחן העץ ונראה מדהים על השטיח.'}
+];
+const inHots=(c,k)=>c.hots.some(h=>h[0]===k);
+const list=()=>{const c=C[st.concept];return [...c.items,...c.rec.filter(k=>!c.items.includes(k)),...st.add.filter(k=>!c.items.includes(k)&&!c.rec.includes(k))]};
+const isOn=k=>st.on[k]!==undefined?st.on[k]:inHots(C[st.concept],k);
+const chosen=()=>list().filter(isOn);
+const itemsTotal=()=>chosen().reduce((s,k)=>s+P[k].pr,0);
+
+function go(i){
+  st.i=Math.max(0,Math.min(order.length-1,i));const s=order[st.i];
+  $$('.scr').forEach(e=>e.classList.toggle('on',e.dataset.s===s));
+  $('#back').disabled=s==='loading';
+  $('#pbar').style.width=(st.i/(order.length-1)*100)+'%';
+  $('#next').textContent=cta[s];
+  const fn={loading:runLoad,result:renderResult,shop:renderShop,checkout:renderCheckout,done:renderDone}[s];if(fn)fn();
+  valid();window.scrollTo({top:0});document.querySelector('.app').scrollTop=0;
+}
+function valid(){
+  const s=order[st.i];let ok=true;
+  if(s==='space')ok=!!st.space;
+  if(s==='photo')ok=!!st.photo;
+  if(s==='q1')ok=st.q.budget!==null;
+  if(s==='q2')ok=st.q.vibe!==null;
+  if(s==='q3')ok=st.q.home!==null;
+  if(s==='loading')ok=false;
+  if(s==='shop')ok=chosen().length>0;
+  $('#next').disabled=!ok;
+}
+$('#next').onclick=()=>{['done','biz'].includes(order[st.i])?reset():go(st.i+1)};
+$('#toBiz').onclick=()=>go(order.indexOf('biz'));
+$('#back').onclick=()=>{if(st.i===0){location.href='index.html';return}go(order[st.i]==='result'?st.i-2:st.i-1)};
+$('#restart').onclick=()=>reset();
+function reset(){Object.assign(st,{space:null,photo:null,empty:false,q:{budget:null,vibe:null,home:null},on:{},add:[],var:{},svc:0});
+  $$('main [aria-pressed]').forEach(b=>b.setAttribute('aria-pressed','false'));$('#ownTxt').textContent='או צלמו תמונה משלכם';go(0)}
+
+$('#spaces').onclick=e=>{const b=e.target.closest('.space');if(!b)return;$$('.space').forEach(x=>x.setAttribute('aria-pressed',x===b));st.space=b.dataset.k;valid()};
+$('#rooms').onclick=e=>{const b=e.target.closest('.room');if(!b)return;$$('.room').forEach(x=>x.setAttribute('aria-pressed',x===b));st.photo=b.dataset.u;st.empty=b.dataset.empty==='1';$('#ownTxt').textContent='או צלמו תמונה משלכם';valid()};
+$('#file').onchange=e=>{const f=e.target.files[0];if(f){$$('.room').forEach(x=>x.setAttribute('aria-pressed','false'));st.photo=URL.createObjectURL(f);st.empty=false;$('#ownTxt').textContent='✓ התמונה שלכם עלתה';valid()}};
+
+let qt;$$('[data-q]').forEach(el=>el.onclick=e=>{const b=e.target.closest('.qopt');if(!b)return;const k=el.dataset.q;
+  [...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));st.q[k]=+b.dataset.i;valid();
+  clearTimeout(qt);if(k!=='home'){const at=st.i;qt=setTimeout(()=>{if(st.i===at)go(st.i+1)},450)}});
+
+// loading: a room sketch that draws itself, then her signature writes itself
+const sk=[['M10 178H310',0],['M40 178V60',.3],['M40 60C40 30 70 18 100 22',.6],['M86 22c8-6 26-6 32 4 2 4-2 8-6 8H90c-4 0-8-4-4-12',.9],['M30 178h22',1.1],
+ ['M140 120c0-6 4-10 10-10h120c6 0 10 4 10 10v18',1.3],['M128 140c0-6 4-9 9-9s9 3 9 9v20h128v-20c0-6 4-9 9-9s9 3 9 9v26H128z',1.6],['M136 166v12M286 166v12',2.1],
+ ['M168 150c0-6 4-10 10-8M226 150c0-6 4-10 10-8',2.2],['M180 176v-18h40v18M200 158v-8h34v26',2.5],['M170 40h60v44h-60z',2.8],['M180 74l14-16 10 10 8-8 14 14',3.1],
+ ['M296 178c-6-10-6-26 2-36M298 142c6 2 10 8 8 14M298 142c-8 0-14 6-14 14M298 142c2-8 10-12 16-10',3.3],['M288 178h20l-2-12h-16z',3.6]];
+let lt=[];
+function runLoad(){lt.forEach(clearTimeout);lt=[];
+  $('#sketch g').innerHTML=sk.map(([d,t])=>`<path d="${d}" pathLength="1" style="animation-delay:${(t*1.6).toFixed(2)}s"/>`).join('');
+  const w=$('.write');w.style.animation='none';void w.offsetWidth;w.style.animation='';
+  const li=$$('#lsteps li');li.forEach(l=>l.classList.remove('done'));
+  li.forEach((l,i)=>lt.push(setTimeout(()=>l.classList.add('done'),1400+i*1700)));
+  st.concept=st.q.vibe===1?1:0;st.on={};st.var={};
+  lt.push(setTimeout(()=>{if(order[st.i]==='loading')go(st.i+1)},8800))}
+
+let anim;
+function setX(v){$('#slider').value=v;$('#ba').style.setProperty('--x',v+'%');$$('.hot').forEach(h=>h.classList.toggle('off',parseFloat(h.style.left)>v))}
+function renderResult(){
+  const c=C[st.concept];
+  $('#concepts').innerHTML=C.map((x,i)=>`<button class="chip" data-i="${i}" aria-pressed="${i===st.concept}">קונספט ${i+1}: ${x.n}</button>`).join('');
+  $('#aftImg').src=c.img;$('#befImg').src=st.photo||'img/room_new.jpg';
+  const extra=list().filter(k=>!inHots(c,k)&&isOn(k));
+  const n0=c.hots.length;
+  $('#hots').innerHTML=c.hots.map(([k,x,y],i)=>`<button class="hot" data-k="${k}" style="left:${x}%;top:${y}%" aria-label="${i+1}: ${name(k)}"><img src="img/w_${i+1}.png" alt=""></button>`).join('')
+    +extra.slice(0,9-n0).map((k,i)=>{const [x,y]=c.spots[i%c.spots.length];return `<button class="hot new" data-k="${k}" style="left:${x}%;top:${y}%" aria-label="${n0+i+1}: ${name(k)}"><img src="img/w_${n0+i+1}.png" alt=""></button>`}).join('');
+  const an=$('#addnote');an.hidden=!extra.length;an.textContent=extra.length?`הפריטים שהוספתם מסומנים בהדמיה במסגרת חומה. במוצר האמיתי הם נכנסים לתמונה עצמה.`:'';
+  $('#adNote').textContent=c.note;
+  cancelAnimationFrame(anim);
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const t0=performance.now();setX(0);
+    const step=t=>{const p=Math.min(1,(t-t0-400)/1400);if(p>0)setX(Math.round(70*(1-Math.pow(1-p,3))));if(p<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+  else setX(70);
+}
+$('#concepts').onclick=e=>{const b=e.target.closest('.chip');if(b){st.concept=+b.dataset.i;st.on={};st.var={};renderResult()}};
+$('#slider').oninput=e=>{cancelAnimationFrame(anim);setX(+e.target.value)};
+$('#hots').onclick=e=>{const h=e.target.closest('.hot');if(!h)return;go(order.indexOf('shop'));const el=$(`.item[data-k="${h.dataset.k}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}};
+
+const swatch=k=>P[k].v?`<div class="sw">${P[k].v.map((v,i)=>`<button data-sw="${k}" data-i="${i}" style="background:${v[1]}" aria-pressed="${i===vi(k)}" aria-label="${v[0]}"></button>`).join('')}</div>`:'';
+function renderShop(){
+  const c=C[st.concept];
+  const L0=list(),srt=[...L0.filter(isOn),...L0.filter(k=>!isOn(k))];
+  $('#items').innerHTML=srt.map(k=>{const p=P[k],on=isOn(k),rec=c.rec.includes(k)&&!st.add.includes(k);
+    return `<div class="item${on?'':' out'}" data-k="${k}"><img src="${img(k)}" alt=""><div><span class="badge ${p.b==='a'?'b-a':'b-p'}">${p.b==='a'?'מהקולקציה שלי':'מותג שותף'}</span>${rec?'<span class="badge b-p">ממליצה להוסיף</span>':''}<h4>${name(k)}</h4>${swatch(k)}${url(k)?`<a class="fine" href="${url(k)}" target="_blank" rel="noopener">לעמוד המוצר</a>`:''}</div><div class="pc"><span class="price">${fmt(p.pr)}</span>${p.ex?'<span class="ex">מחיר לדוגמה</span>':''}<button class="tog" aria-pressed="${on}" aria-label="${on?'הסרה מהלוק':'הוספה ללוק'}">${on?'✓':'+'}</button></div></div>`}).join('');
+  const L=list();
+  $('#cat').innerHTML=CAT.filter(k=>!L.includes(k)).map(k=>`<div class="ci" data-k="${k}"><img src="${img(k)}" alt=""><b>${name(k)}</b>${swatch(k)}<span class="fine">${fmt(P[k].pr)}${P[k].ex?' · לדוגמה':''}</span><button class="chip" data-add="${k}">+ הוסיפו ללוק</button></div>`).join('');
+  const tot=itemsTotal();$('#total').textContent=fmt(tot);
+  const b=st.q.budget??1,f=$('#fit');f.classList.toggle('over',tot>bmax[b]);
+  f.textContent=tot<=bmax[b]?`בתוך התקציב שבחרתם (${Q.budget[b]})`:`מעל התקציב שבחרתם (${Q.budget[b]}). אפשר להוריד פריט.`;
+  valid();
+}
+$('[data-s=shop]').addEventListener('click',e=>{
+  const sw=e.target.closest('[data-sw]');if(sw){st.var[sw.dataset.sw]=+sw.dataset.i;renderShop();return}
+  const t=e.target.closest('.tog');if(t){const k=t.closest('.item').dataset.k;st.on[k]=!isOn(k);renderShop();return}
+  const a=e.target.closest('[data-add]');if(a){const k=a.dataset.add;st.add.push(k);st.on[k]=true;renderShop();const el=$(`.item[data-k="${k}"]`);el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1500)}
+});
+
+const svcs=[
+ {n:'רק הרהיטים',d:'ההדמיה הזו עליי, במתנה.',p:0},
+ {n:'עוד הדמיות',d:'3 הדמיות נוספות לחדרים אחרים או לזוויות נוספות, ו-2 סבבי שינויים. הסכום מתקזז מקנייה בקולקציה.',p:149},
+ {n:'אני עוברת על זה אישית',d:'אני מדייקת ומאשרת את העיצוב בעצמי, ושולחת לכם הודעה קולית עם טיפים לחדר.',p:1200},
+ {n:'ליווי אישי איתי',d:'שיחת וידאו, תוכנית לכל הבית וליווי בקניות. מספר מקומות מוגבל, נחזור אליכם לתיאום.',p:null,label:'בתיאום'}
+];
+function renderCheckout(){
+  const ch=chosen();
+  $('#coCount').textContent=`${ch.length} פריטים`;$('#coItems').textContent=fmt(itemsTotal());
+  $('#coThumbs').innerHTML=ch.map(k=>`<img src="${img(k)}" alt="${name(k)}" title="${name(k)}">`).join('');
+  $('#tItems').textContent=fmt(itemsTotal());$('#tAll').textContent=fmt(itemsTotal());
+}
+function renderDone(){$('#doneTxt').textContent=`הזמנתם ${chosen().length} פריטים מהלוק. אני כבר מחכה לראות תמונות מהבית החדש שלכם.`}
+go(0);
+}
+</script>
+</body>
+</html>

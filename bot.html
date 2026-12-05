@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaya Design Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Adaya chatting on WhatsApp: warm, short lines, first person, plural address.
+   IDEA: a WhatsApp business chat that walks a follower from "hi" to a paid order.
+   PICTURE: the chat itself; room photos, before/after and product cards as messages.
+   COLOUR and TYPE: chat app greys and pale green bubbles, her brown header and terracotta buttons; Open Sans like her site.
+   LAYOUT: full-height phone chat, header, scrolling thread, reply bar with quick replies. */
+:root{color-scheme:light;--ink:#461F0E;--terra:#A95932;--paper:#F4F1EA;--wall:#EFE7DD;--out:#DCF8C6;--mute:#667781}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 "Open Sans",Arial,sans-serif;color:#111b21;background:var(--terra);overflow:hidden}
+.phone{max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;background:var(--wall);position:relative}
+@media(min-width:600px){body{padding:24px 0}.phone{height:calc(100% - 48px);border-radius:28px;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.25)}}
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+header img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+header b{display:block;font-size:16px}header small{font-size:12px;opacity:.8}
+header .tick{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#25a36f;font-size:10px;margin-inline-start:4px;vertical-align:1px}
+header .bk{color:#fff;display:grid;place-items:center;width:32px;height:44px;margin-inline-end:-6px}
+header .rs{margin-inline-start:auto;width:44px;height:44px;border:0;background:none;color:#fff;border-radius:50%}
+.thread{flex:1;overflow-y:auto;padding:12px 10px 8px;background-color:var(--wall);background-image:radial-gradient(rgba(70,31,14,.06) 1px,transparent 1.2px);background-size:18px 18px;scroll-behavior:smooth}
+.day{text-align:center;margin:4px 0 10px}.day span{background:#fff;color:var(--mute);font-size:12px;border-radius:8px;padding:3px 10px;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.msg{max-width:82%;margin:3px 0;padding:6px 9px 18px;border-radius:9px;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);animation:in .25s ease;white-space:pre-line}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.msg{animation:none}.thread{scroll-behavior:auto}}
+.msg.b{background:#fff;margin-inline-end:auto;border-start-start-radius:2px}
+.msg.u{background:var(--out);margin-inline-start:auto;border-start-end-radius:2px}
+.msg time{position:absolute;bottom:3px;inset-inline-end:8px;font-size:11px;color:var(--mute)}
+.msg.u time::after{content:" ✓✓";color:#53bdeb}
+.msg.img{padding:3px 3px 18px;max-width:78%}
+.msg.img img{display:block;width:100%;border-radius:7px}
+.msg.img p{margin:6px 6px 0}
+.ba{position:relative;aspect-ratio:4/3;border-radius:7px;overflow:hidden}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
+.ba .half{clip-path:inset(0 0 0 50%)}
+.ba span{position:absolute;top:6px;background:rgba(255,255,255,.9);border-radius:6px;padding:0 8px;font-size:12px;font-weight:700}
+.ba .r{right:6px}.ba .l{left:6px}
+.ba::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#9aa5ab;animation:dot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.list{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;align-items:center}
+.list img{width:44px;height:44px;border-radius:7px;object-fit:cover;background:var(--paper)}
+.list b{white-space:nowrap}
+.sumline{border-top:1px solid #e9edef;margin-top:8px;padding-top:6px;display:flex;justify-content:space-between;font-weight:700}
+.pay{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:7px;padding:10px;margin-top:4px;border-inline-start:4px solid var(--terra)}
+.pay b{display:block}.pay small{color:var(--mute)}
+.qr{display:grid;gap:4px;max-width:82%;margin:2px 0 8px}
+.qr button{min-height:44px;border:0;background:#fff;border-radius:9px;color:var(--terra);font:600 15px "Open Sans",sans-serif;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.qr button:hover{background:#fbf8f3}
+.qr.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:92%;margin:2px 0 8px}
+.picker button{border:2px solid #fff;padding:0;border-radius:9px;overflow:hidden;background:#fff;aspect-ratio:1;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.picker img{width:100%;height:100%;object-fit:cover}
+footer{display:flex;gap:8px;align-items:center;padding:8px 10px;background:#f0f2f5}
+footer .in{flex:1;background:#fff;border-radius:22px;min-height:44px;display:flex;align-items:center;padding:0 16px;color:var(--mute)}
+footer .mic{width:44px;height:44px;border-radius:50%;background:var(--terra);display:grid;place-items:center;flex:none}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet .card{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:20px 18px 24px}
+.sheet h3{margin:0 0 4px;font-size:20px;color:var(--ink)}
+.sheet .row{display:flex;justify-content:space-between;padding:6px 0;color:var(--ink)}
+.sheet .tot{border-top:1px solid #e9edef;margin-top:6px;padding-top:10px;font-weight:700;font-size:18px}
+.btn{width:100%;min-height:52px;border:1px solid var(--terra);border-radius:7px;background:var(--terra);color:#fff;font:400 18px "Open Sans",sans-serif;margin-top:14px}
+.fine{font-size:12px;color:var(--mute);text-align:center;margin:8px 0 0}
+</style>
+</head>
+<body>
+<div class="phone">
+  <header>
+    <a class="bk" href="index.html" aria-label="חזרה לדף ההצגה"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></a>
+    <img src="img/adaya.jpg" alt="">
+    <div><b>עדיה · סטודיו עיצוב<span class="tick" aria-label="חשבון עסקי מאומת">✓</span></b><small id="status">חשבון עסקי</small></div>
+    <button class="rs" id="restart" aria-label="להתחיל מחדש"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+  </header>
+  <div class="thread" id="t"></div>
+  <footer><div class="in">הודעה</div><div class="mic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></footer>
+  <div class="sheet" id="sheet"><div class="card" role="dialog" aria-label="תשלום">
+    <h3>ADAYAZONE · תשלום מאובטח</h3>
+    <p class="fine" style="text-align:right;margin:0 0 10px">הלוק שבחר הבוט של עדיה</p>
+    <div id="payRows"></div>
+    <button class="btn" id="payBtn">לתשלום*</button>
+    <p class="fine">*דמו. לא מתבצע תשלום.</p>
+  </div></div>
+</div>
+<script>
+{
+const T=document.getElementById('t'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let run=0,clock=new Date();clock.setHours(20,14,0,0);
+const now=()=>{clock=new Date(clock.getTime()+40000);return clock.toTimeString().slice(0,5)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('he-IL')+' ₪';
+function add(html,cls){const d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html+`<time>${now()}</time>`;T.appendChild(d);T.scrollTop=T.scrollHeight;return d}
+async function bot(html,cls='',ms=900){const id=run;const ty=document.createElement('div');ty.className='msg b';ty.style.padding='0';ty.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  document.getElementById('status').textContent='מקלידה…';T.appendChild(ty);T.scrollTop=T.scrollHeight;await wait(ms);ty.remove();document.getElementById('status').textContent='חשבון עסקי';if(id!==run)throw 0;return add(html,'b '+cls)}
+const user=(html,cls='')=>add(html,'u '+cls);
+function ask(opts,grid){return new Promise(res=>{const w=document.createElement('div');w.className='qr'+(grid?' grid':'');
+  w.innerHTML=opts.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('');T.appendChild(w);T.scrollTop=T.scrollHeight;
+  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;w.remove();user(esc(opts[+b.dataset.i]));res(+b.dataset.i)}})}
+function pick(rooms){return new Promise(res=>{const w=document.createElement('div');w.className='picker';
+  w.innerHTML=rooms.map((r,i)=>`<button data-i="${i}" aria-label="${r[1]}"><img src="${r[0]}" alt=""></button>`).join('');T.appendChild(w);T.scrollTop=T.scrollHeight;
+  w.onclick=e=>{const b=e.target.closest('button');if(!b)return;w.remove();res(+b.dataset.i)}})}
+
+const P={nest:['שולחן סלון NEST, זכוכית שקופה','img/cut_clear.jpg',540],cush:['זוג כריות קטיפה בגוון זית','img/cushion.jpg',260],rug:['שטיח וינטג׳ בגווני חלודה','img/rug.jpg',1290],
+ lamp:['מנורת הקשת שלי','img/lamp.jpg',690],wood:['שולחן קפה אורגני מעץ','img/woodtable.jpg',1150],cube:['שולחן צד קובייה, שמנת','img/cut_cube.jpg',490],chair:['כורסת עור קוניאק','img/cut_chair.jpg',2290]};
+const C=[{img:'img/after.jpg',items:['nest','cush','rug'],extra:'lamp',note:'שולחן ה-NEST השקוף שומר על החדר אוורירי, והכריות בגוון זית מחברות את הכול.'},
+ {img:'img/green.jpg',items:['lamp','wood','cube'],extra:'chair',note:'כאן הלכתי על ירוק עמוק ועץ חם, ומנורת הקשת שלי יוצרת פינת ישיבה נעימה.'}];
+const rooms=[['img/room_new.jpg','חדר ריק'],['img/room_retro.jpg','עיצוב ישן'],['img/room_old.jpg','פינה ישנה']];
+const listHtml=ks=>`<ul class="list">${ks.map((k,i)=>`<li><img src="${P[k][1]}" alt=""><span>${i+1}. ${P[k][0]}</span><b>${fmt(P[k][2])}</b></li>`).join('')}</ul>`;
+
+async function flow(){
+  const id=++run;T.innerHTML='<div class="day"><span>היום</span></div>';
+  try{
+  await wait(500);user('היי עדיה! אני ממש אוהבת את הסטייל שלך, אשמח לעזרה בעיצוב הבית 🙏');
+  await bot('וואו, בשמחה! איזה כיף שפניתם אליי 🤍\nאני הבוט של הסטודיו, ואני מעצבת בדיוק לפי הטעם והכללים שלי.\nאיזה חלל תרצו לעצב?','',1300);
+  await ask(['סלון','חדר שינה','פינת אוכל','מרפסת'],true);
+  await bot('מעולה! שלחו לי תמונה של החדר, רחבה מהפינה ובאור יום 📸\n(לדמו: בחרו אחת מהתמונות)');
+  const r=await pick(rooms);user(`<img src="${rooms[r][0]}" alt="תמונת החדר">`,'img');
+  await bot('איזה חדר! יש פה פוטנציאל ענק. שלוש שאלות קצרות ואני מתחילה.\nמה התקציב לשדרוג?','',1200);
+  const b=await ask(['עד 2,000 ₪','2,000–5,000 ₪','5,000–10,000 ₪','מעל 10,000 ₪'],true);
+  await bot('איזו אווירה הכי מדברת אליכם?');
+  const v=await ask(['חם ורטרו','ירוק ונעים','אוורירי ובהיר']);
+  await bot('ומי גר בבית?');
+  await ask(['זוג','משפחה עם ילדים','רווק/ה']);
+  await bot('תודה! אני מעצבת לכם את החדר עכשיו ✏️ זה ייקח לי רגע…','',900);
+  let c=v===1?1:0;
+  const show=async()=>{const k=C[c];
+    await bot(`<div class="ba"><img src="${k.img}" alt="אחרי"><img class="half" src="${rooms[r][0]}" alt="לפני"><span class="r">לפני</span><span class="l">אחרי</span></div><p>ככה אני רואה את החדר שלכם ✨\n${k.note}</p>`,'img',3200);
+    await bot('הפריטים שבהדמיה:'+listHtml(k.items)+`<div class="sumline"><span>סה״כ</span><span>${fmt(k.items.reduce((s,x)=>s+P[x][2],0))}</span></div>`,'',1100);
+    return ask(['אהבתי! לרשימת הקניות','תראי לי קונספט אחר'])};
+  let a=await show();
+  if(a===1){c=1-c;a=await show()}
+  const k=C[c];let items=[...k.items];
+  await bot(`איזה כיף! 🥰 רוצים להוסיף גם את ${P[k.extra][0]}? הוא ישלים את הלוק.`+listHtml([k.extra]));
+  const e=await ask([`כן, תוסיפי (+${fmt(P[k.extra][2])})`,'לא, ככה מושלם']);if(e===0)items.push(k.extra);
+  const tot=items.reduce((s,x)=>s+P[x][2],0);
+  const pm=await bot(`הנה הלינק לתשלום מאובטח. ההדמיה עליי, במתנה 🤍<a class="pay" href="#" id="payLink"><b>ADAYAZONE · הזמנת הלוק</b><small>${items.length} פריטים · ${fmt(tot)} · משלוח עד הבית</small></a>`);
+  document.getElementById('payRows').innerHTML=items.map(x=>`<div class="row"><span>${P[x][0]}</span><span>${fmt(P[x][2])}</span></div>`).join('')+`<div class="row tot"><span>לתשלום</span><span>${fmt(tot)}</span></div>`;
+  await new Promise(res=>{pm.querySelector('#payLink').onclick=ev=>{ev.preventDefault();document.getElementById('sheet').classList.add('on')};
+    document.getElementById('payBtn').onclick=()=>{document.getElementById('sheet').classList.remove('on');res()}});
+  if(id!==run)return;
+  await bot('ההזמנה התקבלה! 🎉 שלחתי לכם אישור למייל, והמשלוח יוצא תוך כמה ימים.\nמחכה לראות תמונות מהבית החדש שלכם. אם תרצו לעצב עוד חדר, פשוט כתבו לי כאן.','',1400);
+  }catch(err){}
+}
+document.getElementById('restart').onclick=flow;
+document.getElementById('sheet').onclick=e=>{if(e.target.id==='sheet')e.currentTarget.classList.remove('on')};
+flow();
+}
+</script>
+</body>
+</html>
